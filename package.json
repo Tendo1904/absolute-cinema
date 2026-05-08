@@ -2,10 +2,26 @@
   "name": "absolute-cinema",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/src/main/main.js",
+  "main": "out/main/index.js",
   "scripts": {
-    "build": "tsc && copyfiles -u 1 \"src/renderer/**/*.html\" dist/src",
-    "start": "npm run build && electron ."
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.tendo1904.cinema",
+    "productName": "Absolute Cinema",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
   },
   "keywords": [],
   "author": "Tendo1904",
@@ -14,6 +30,8 @@
   "devDependencies": {
     "copyfiles": "^2.4.1",
     "electron": "^41.5.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
     "typescript": "^6.0.3"
   }
 }

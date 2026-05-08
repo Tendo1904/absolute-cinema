@@ -7,16 +7,22 @@ function createWindow() {
         width: 1280,
         height: 720,
         webPreferences: {
-            preload: path.join(__dirname, "../preloader/preload.js"),
+            preload: path.join(__dirname, "../preload/index.js"),
         }
     });
 
-    win.loadFile(
-        path.join(__dirname, "../renderer/index.html")
-    );
+    if (!app.isPackaged && process.env['ELECTRON_RENDERER_URL']) {
+        win.loadURL(process.env['ELECTRON_RENDERER_URL'])
+    } 
+    else {
+        win.loadFile(
+            path.join(__dirname, "../renderer/index.html")
+        );
+    }
 }
 
 app.whenReady().then(() => {
     registerIpcHandlers();
     createWindow();
+    console.log(app.isPackaged);
 });
