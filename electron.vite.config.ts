@@ -1,5 +1,6 @@
 import { defineConfig } from 'electron-vite'
 import { resolve } from 'path'
+import react from "@vitejs/plugin-react"
 
 export default defineConfig({
   main: {
@@ -23,6 +24,9 @@ export default defineConfig({
   },
 
   renderer: {
+    plugins:
+      [react()]
+    ,
     root: resolve(__dirname, 'src/renderer'),
   }
 })
