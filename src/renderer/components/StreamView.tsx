@@ -145,6 +145,14 @@ export default function StreamView() {
                 Load sources
             </button>
 
+            <button onClick={window.electron.clientConnect}>
+                Connect
+            </button>
+
+            <button onClick={window.electron.clientDisconnect}>
+                Disconnect
+            </button>
+
             <div className="sources">
                 {sources.map((src, idx) => (
                 <div

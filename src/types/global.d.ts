@@ -5,6 +5,8 @@ declare global {
     electron: {
       listSources: () => Promise<any>;
       getSource: (id: number) => Promise<any>;
+      clientConnect: () => void;
+      clientDisconnect: () => void;
     };
   }
 }
